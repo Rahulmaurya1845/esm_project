@@ -1,0 +1,11 @@
+import api from './api';
+export const getEmployees = async (params?: any) => { const response = await api.get('/employees', { params }); return response.data; };
+export const getEmployee = async (id: string) => { const response = await api.get(`/employees/${id}`); return response.data; };
+export const createEmployee = async (data: FormData) => { const response = await api.post('/employees', data, { headers: { 'Content-Type': 'multipart/form-data' } }); return response.data; };
+export const updateEmployee = async (id: string, data: FormData) => { const response = await api.put(`/employees/${id}`, data, { headers: { 'Content-Type': 'multipart/form-data' } }); return response.data; };
+export const deleteEmployee = async (id: string) => { const response = await api.delete(`/employees/${id}`); return response.data; };
+export const getDashboardStats = async () => { const response = await api.get('/employees/stats/dashboard'); return response.data; };
+export const getOrganizationTree = async () => { const response = await api.get('/organization/tree'); return response.data; };
+export const getReportees = async (id: string) => { const response = await api.get(`/employees/${id}/reportees`); return response.data; };
+export const updateManager = async (id: string, managerId: string | null) => { const response = await api.patch(`/employees/${id}/manager`, { managerId }); return response.data; };
+export const importEmployees = async (file: File) => { const formData = new FormData(); formData.append('file', file); const response = await api.post('/employees/import', formData, { headers: { 'Content-Type': 'multipart/form-data' } }); return response.data; };
